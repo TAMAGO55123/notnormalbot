@@ -14,24 +14,27 @@ class LevelCog(commands.Cog):
 
     @commands.Cog.listener()
     async def on_message(self, message: discord.Message):
-        if message.guild.id == 1541248982712328287:
-            if message.author.id == 437808476106784770:
-                if "levelup" in message.content:
-                    a = message.content.split(",")
-                    ch = message.guild.get_channel(1541317547356594257)
-                    em = []
-                    if len(message.attachments) != 0:
-                        if "image" in message.attachments[0].content_type:
-                            em.append(
-                                discord.Embed(
-                                    colour=discord.Colour.random()
-                                ).set_image(url=message.attachments[0].url)
-                            )
-                    await ch.send(
-                        content=f"<@{a[1]}>さんが**Lv.{a[2]}**になりました!",
-                        embeds=em,
-                        allowed_mentions=discord.AllowedMentions(users=False)
-                    )
+        try:
+            if message.guild.id == 1541248982712328287:
+                if message.author.id == 437808476106784770:
+                    if "levelup" in message.content:
+                        a = message.content.split(",")
+                        ch = message.guild.get_channel(1541317547356594257)
+                        em = []
+                        if len(message.attachments) != 0:
+                            if "image" in message.attachments[0].content_type:
+                                em.append(
+                                    discord.Embed(
+                                        colour=discord.Colour.random()
+                                    ).set_image(url=message.attachments[0].url)
+                                )
+                        await ch.send(
+                            content=f"<@{a[1]}>さんが**Lv.{a[2]}**になりました!",
+                            embeds=em,
+                            allowed_mentions=discord.AllowedMentions(users=False)
+                        )
+        except AttributeError:
+            pass
         await self.bot.process_commands(message)
 
 async def setup(bot):
